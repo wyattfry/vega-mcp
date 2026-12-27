@@ -1,8 +1,8 @@
-# metuchen-library-mcp
+# vega-mcp
 
-MCP server for the Metuchen Public Library portal
-(https://met.search.stellanj.org/portal), a Bibliocommons/"Vega Discover"
-white-label catalog backed by Innovative Interface's na4.iiivega.com.
+MCP server for **Vega Discover** — the Bibliocommons-based white-label
+library catalog. Default customer: Metuchen Public Library, Metuchen, NJ
+(portal `https://met.search.stellanj.org/portal`, backend `na4.iiivega.com`).
 
 Purpose: alert when books are due, overdue, or ready for pickup.
 
@@ -15,6 +15,10 @@ Purpose: alert when books are due, overdue, or ready for pickup.
 - `library_fines` — itemized fines/fees
 - `library_renew` — renew a checkout by id
 
+Customer-specific values (API host, customer domain, credentials) are
+declared at the top of `server.mjs`; swap them to point at another
+Vega Discover deployment.
+
 ## Auth
 
 Keycloak password grant (barcode = library card number, PIN). Tokens are
@@ -25,7 +29,7 @@ headers; the API rejects requests "without domain" otherwise.
 Credentials are read from, in order:
 
 1. `LIBRARY_BARCODE` / `LIBRARY_PIN` environment variables
-2. `~/.config/metuchen-library/creds` (lines like `username=...`, `pin=...`; keep it mode 600)
+2. `~/.config/vega-mcp/creds` (lines like `username=...`, `pin=...`; keep mode 600)
 
 The creds file is intentionally not committed.
 
@@ -33,7 +37,7 @@ The creds file is intentionally not committed.
 
 ```bash
 npm install
-pi mcp add metuchen-library -- node /path/to/library-mcp/server.mjs
+pi mcp add vega -- node /path/to/vega-mcp/server.mjs
 ```
 
 Then `/reload` in pi and check with `/mcp`.

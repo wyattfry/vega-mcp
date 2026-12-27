@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * MCP server for the Metuchen Public Library "Vega Discover" portal
+ * MCP server for the Vega Discover (Bibliocommons) white-label library
+ * catalog. Default customer: Metuchen Public Library
  * (https://met.search.stellanj.org/portal), a Bibliocommons white-label
  * catalog backed by na4.iiivega.com.
  *
@@ -28,7 +29,7 @@ const CLIENT_ID = "convergence";
 
 // ---------------------------------------------------------------- credentials
 
-const CREDS_FILE = join(homedir(), ".config", "metuchen-library", "creds");
+const CREDS_FILE = join(homedir(), ".config", "vega-mcp", "creds");
 
 function loadCreds() {
   let barcode = process.env.LIBRARY_BARCODE;
@@ -176,7 +177,7 @@ const TOOLS = [
   {
     name: "library_account",
     description:
-      "Summary of the Metuchen Public Library account: name, fines/fees total, checkouts with due dates, holds.",
+      "Summary of the library account: name, fines/fees total, checkouts with due dates, holds.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -318,11 +319,11 @@ async function handleTool(name, args = {}) {
 // ---------------------------------------------------------------- server
 
 const server = new Server(
-  { name: "metuchen-library", version: "0.1.0" },
+  { name: "vega-mcp", version: "0.1.0" },
   {
     capabilities: { tools: {} },
     instructions:
-      "Tools for the Metuchen Public Library Vega Discover catalog: account summary, checkouts with due-date alerts, holds, fines, catalog search, availability, and renewal.",
+      "Tools for the Vega Discover white-label library catalog: account summary, checkouts with due-date alerts, holds ready for pickup, fines, and renewal.",
   }
 );
 
@@ -342,4 +343,4 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
 
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error("metuchen-library MCP server running on stdio");
+console.error("vega-mcp server running on stdio");

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "bin": { "metuchen-library-mcp": "./server.mjs" },
+  "bin": { "vega-mcp": "./server.mjs" },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0"
   }
