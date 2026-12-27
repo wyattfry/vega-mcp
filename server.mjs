@@ -6,9 +6,11 @@
  *
  * Auth: Keycloak password grant with the library barcode/PIN.
  * Env overrides: LIBRARY_BARCODE, LIBRARY_PIN. Defaults are read from
- * /tmp/metuchenlibcreds.txt (key=value lines); keep that file out of git.
+ * ~/.config/metuchen-library/creds (key=value lines); keep that file out of git.
  */
 import { readFileSync, existsSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
@@ -26,12 +28,14 @@ const CLIENT_ID = "convergence";
 
 // ---------------------------------------------------------------- credentials
 
+const CREDS_FILE = join(homedir(), ".config", "metuchen-library", "creds");
+
 function loadCreds() {
   let barcode = process.env.LIBRARY_BARCODE;
   let pin = process.env.LIBRARY_PIN;
-  if ((!barcode || !pin) && existsSync("/tmp/metuchenlibcreds.txt")) {
+  if ((!barcode || !pin) && existsSync(CREDS_FILE)) {
     try {
-      for (const line of readFileSync("/tmp/metuchenlibcreds.txt", "utf8").split("\n")) {
+      for (const line of readFileSync(CREDS_FILE, "utf8").split("\n")) {
         const m = line.match(/^\s*([A-Za-z_]+)\s*=\s*(.*)\s*$/);
         if (!m) continue;
         const key = m[1].toLowerCase();
@@ -42,7 +46,7 @@ function loadCreds() {
   }
   if (!barcode || !pin) {
     console.error(
-      "library-mcp: no credentials. Set LIBRARY_BARCODE/LIBRARY_PIN or provide /tmp/metuchenlibcreds.txt"
+      `library-mcp: no credentials. Set LIBRARY_BARCODE/LIBRARY_PIN or provide ${CREDS_FILE}`
     );
     process.exit(1);
   }

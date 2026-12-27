@@ -25,7 +25,7 @@ headers; the API rejects requests "without domain" otherwise.
 Credentials are read from, in order:
 
 1. `LIBRARY_BARCODE` / `LIBRARY_PIN` environment variables
-2. `/tmp/metuchenlibcreds.txt` (lines like `username=...`, `pin=...`)
+2. `~/.config/metuchen-library/creds` (lines like `username=...`, `pin=...`; keep it mode 600)
 
 The creds file is intentionally not committed.
 
