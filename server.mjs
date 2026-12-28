@@ -118,15 +118,26 @@ async function api(path, { method = "GET", body, retry = true } = {}) {
 
 // ---------------------------------------------------------------- formatting
 
+const LIBRARY_TZ = "America/New_York";
+
+// Timestamps are UTC (a due date is 23:59:59 library time, so 04:59:59Z the
+// next day). Convert to library time before taking the date.
 function fmtDate(iso) {
   if (!iso) return "?";
-  return iso.slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "?";
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: LIBRARY_TZ, year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(d);
 }
 
+// Whole calendar days in library time: 0 is due today, negative is overdue.
 function daysUntil(iso) {
-  if (!iso) return null;
-  const due = new Date(iso.slice(0, 10) + "T23:59:59Z");
-  return Math.ceil((due - Date.now()) / 86_400_000);
+  const due = fmtDate(iso);
+  if (due === "?") return null;
+  const today = fmtDate(new Date().toISOString());
+  return Math.round((Date.parse(due) - Date.parse(today)) / 86_400_000);
 }
 
 function titleOf(r) {

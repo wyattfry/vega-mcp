@@ -49,7 +49,8 @@ Then `/reload` in pi and check with `/mcp`.
   (client_id `convergence`, scope `profile email`, grant_type `password`)
 - Patron endpoints: `/patrons/me`, `/patrons/me/checkouts`, `/patrons/me/holds`,
   `/gates/patrons/me/fines`
-- Checkout JSON: `dueDate` is UTC end-of-day; `canItemBeRenewed`,
+- Checkout JSON: `dueDate` is end of day in library time, given in UTC
+  (so the UTC date is one day late); `canItemBeRenewed`,
   `renewalCount`/`renewalLimit`, `resource.title`/`materialType`.
 - Catalog search is deferred; the SPA uses a non-obvious search path that
   still needs reversing.
